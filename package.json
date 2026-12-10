@@ -1,5 +1,15 @@
 {
-  "appId": "com.breno.bluelock",
-  "appName": "BLUE LOCK EGOIST REBORN",
-  "webDir": "dist"
+  "name": "blue-lock-egoist-reborn",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {}
 }
