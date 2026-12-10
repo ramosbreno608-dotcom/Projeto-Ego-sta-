@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080c16">
+  <title>BLUE LOCK: EGOIST REBORN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="logo">BLUE LOCK <span>EGOIST</span></div>
+        <small>REBORN PROJECT · VERSION 2.0</small>
+      </div>
+      <div class="wallet">
+        <span>OVR <b id="headerOVR">52</b></span>
+        <span>¥ <b id="headerCoins">500</b></span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-label">BLUE LOCK PROJECT</div>
+      <h1>DEVORE O CAMPO.<br><span>SEJA O MELHOR.</span></h1>
+      <p>Seu talento é apenas o começo. Seu ego determinará seu destino.</p>
+      <button class="primary" onclick="navigate('story')">CONTINUAR JORNADA</button>
+    </section>
+
+    <div class="layout">
+      <nav class="navigation">
+        <button class="active" onclick="navigate('home',this)">⌂ INÍCIO</button>
+        <button onclick="navigate('story',this)">▤ HISTÓRIA</button>
+        <button onclick="navigate('match',this)">⚽ PARTIDAS</button>
+        <button onclick="navigate('training',this)">↗ TREINAMENTO</button>
+        <button onclick="navigate('gacha',this)">✦ ROLETA</button>
+        <button onclick="navigate('team',this)">♟ PERSONAGENS</button>
+        <button onclick="navigate('phone',this)">▣ CELULAR</button>
+        <button onclick="navigate('profile',this)">◉ PERFIL</button>
+      </nav>
+
+      <main>
+        <section id="home" class="page">
+          <div class="panel">
+            <div class="section-heading">
+              <h2>PAINEL DO ATACANTE</h2>
+              <span id="levelLabel">NÍVEL 1</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat"><small>OVERALL</small><b id="homeOVR">52</b></div>
+              <div class="stat"><small>EGO</small><b id="homeEgo">10</b></div>
+              <div class="stat"><small>REPUTAÇÃO</small><b id="homeRep">0</b></div>
+              <div class="stat"><small>VITÓRIAS</small><b id="homeWins">0</b></div>
+            </div>
+            <h3>EXPERIÊNCIA</h3>
+            <div class="progress"><i id="xpBar"></i></div>
+            <p id="xpLabel">0 / 100 XP</p>
+          </div>
+
+          <div class="panel">
+            <h2>MISSÃO ATUAL</h2>
+            <div class="mission">
+              <span>ARCO 01 · PRIMEIRO DESAFIO</span>
+              <h3>DESPERTE SEU EGO</h3>
+              <p>Mostre que você merece estar no Blue Lock.</p>
+              <button onclick="navigate('story')">ACESSAR HISTÓRIA</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="story" class="page hidden">
+          <div class="panel">
+            <h2>HISTÓRIA PRINCIPAL</h2>
+            <div class="story-card">
+              <div id="storyChapter">CAPÍTULO 01</div>
+              <h3 id="storySpeaker">JINPACHI EGO</h3>
+              <p id="storyText"></p>
+              <div id="storyChoices"></div>
+              <p id="storyFeedback"></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="match" class="page hidden">
+          <div class="panel">
+            <h2>PARTIDA DE FUTEBOL</h2>
+            <div class="scoreboard">
+              <span>BLUE LOCK</span>
+              <strong id="score">0 - 0</strong>
+              <span>RIVAIS</span>
+            </div>
+            <div class="field">
+              <div class="field-line"></div>
+              <div class="circle"></div>
+              <div class="football player">EU</div>
+              <div class="football enemy">DF</div>
+              <div class="football teammate">10</div>
+              <div class="football keeper">GK</div>
+            </div>
+            <div class="match-info">
+              TURNO <b id="turn">1</b>
+              ENERGIA <b id="energy">100</b>
+            </div>
+            <div class="match-actions">
+              <button onclick="play('dribble')">DRIBLAR</button>
+              <button onclick="play('pass')">PASSAR</button>
+              <button class="primary" onclick="play('shoot')">CHUTAR</button>
+              <button class="gold" onclick="play('flow')">FLOW</button>
+            </div>
+            <p id="matchLog" class="notice">Inicie sua jogada!</p>
+            <button onclick="newMatch()">NOVA PARTIDA</button>
+          </div>
+        </section>
+
+        <section id="training" class="page hidden">
+          <div class="panel">
+            <h2>CENTRO DE TREINAMENTO</h2>
+            <p>Treine seus atributos para aumentar seu Overall.</p>
+            <div id="attributeList"></div>
+            <p id="trainingLog" class="notice"></p>
+          </div>
+        </section>
+
+        <section id="gacha" class="page hidden">
+          <div class="panel center">
+            <h2>ROULETTE SYSTEM</h2>
+            <div class="wheel"><span>EGO</span></div>
+            <p>Descubra novas habilidades para seu atacante.</p>
+            <p>50 moedas por tentativa.</p>
+            <button class="gold" onclick="spin()">GIRAR ROLETA</button>
+            <div id="gachaResult" class="notice">Sua próxima habilidade espera por você.</div>
+          </div>
+        </section>
+
+        <section id="team" class="page hidden">
+          <div class="panel">
+            <h2>PERSONAGENS</h2>
+            <div class="character-grid">
+              <div class="character"><div class="portrait">IS</div><h3>Isagi Yoichi</h3><small>Visão espacial</small></div>
+              <div class="character"><div class="portrait">BA</div><h3>Bachira Meguru</h3><small>Drible</small></div>
+              <div class="character"><div class="portrait">RI</div><h3>Rin Itoshi</h3><small>Controle absoluto</small></div>
+              <div class="character"><div class="portrait">NA</div><h3>Nagi Seishiro</h3><small>Controle de bola</small></div>
+              <div class="character"><div class="portrait">CH</div><h3>Chigiri Hyoma</h3><small>Velocidade</small></div>
+              <div class="character"><div class="portrait">KU</div><h3>Kunigami Rensuke</h3><small>Potência</small></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>HABILIDADES DO SEU ATACANTE</h2>
+            <p>ARMA: <b id="weapon">Finalização precisa</b></p>
+            <p>FLOW: <b id="flow">Adormecido</b></p>
+            <p>DESPERTAR: <b id="awakening">Ainda não desbloqueado</b></p>
+          </div>
+        </section>
+
+        <section id="phone" class="page hidden">
+          <div class="panel">
+            <h2>SMARTPHONE</h2>
+            <div class="phone">
+              <div class="phone-header">BLUE LOCK MESSAGES</div>
+              <div id="messages">
+                <p class="bubble">SISTEMA: Bem-vindo ao seu celular.</p>
+              </div>
+              <div class="contacts">
+                <button onclick="sendMessage('Ego')">EGO</button>
+                <button onclick="sendMessage('Anri')">ANRI</button>
+                <button onclick="sendMessage('Isagi')">ISAGI</button>
+                <button onclick="sendMessage('Bachira')">BACHIRA</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="profile" class="page hidden">
+          <div class="panel">
+            <h2>PERSONAGEM PRINCIPAL</h2>
+            <h1 id="playerName">EGOÍSTA</h1>
+            <button onclick="changeName()">ALTERAR NOME</button>
+            <div class="stats-grid">
+              <div class="stat"><small>CHUTE</small><b id="pShot">58</b></div>
+              <div class="stat"><small>DRIBLE</small><b id="pDribble">54</b></div>
+              <div class="stat"><small>PASSE</small><b id="pPass">46</b></div>
+              <div class="stat"><small>VELOCIDADE</small><b id="pSpeed">51</b></div>
+              <div class="stat"><small>DEFESA</small><b id="pDefense">32</b></div>
+            </div>
+            <button onclick="resetGame()">REINICIAR PROGRESSO</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer>BLUE LOCK: EGOIST REBORN · PROTÓTIPO 2D</footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
