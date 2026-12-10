@@ -1,3 +1,4 @@
+
 {
   "name": "blue-lock-egoist-reborn",
   "version": "1.0.0",
@@ -7,6 +8,9 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
+    "@capacitor/core": "latest",
+    "@capacitor/cli": "latest",
+    "@capacitor/android": "latest",
     "vite": "latest",
     "react": "latest",
     "react-dom": "latest"
